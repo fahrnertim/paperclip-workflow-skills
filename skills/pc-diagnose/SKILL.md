@@ -1,0 +1,31 @@
+---
+name: pc-diagnose
+description: Diagnose a hard bug or performance regression on a Paperclip issue with a reproducible feedback loop, without a person at the keyboard. Use when an issue reports something broken, throwing, failing or slow.
+---
+
+# pc-diagnose
+
+Paperclip wrapper for Matt Pocock's `diagnosing-bugs` skill. Load it and follow it with the changes
+below. Where they disagree, this file wins; the repository's own rules and your instructions win
+over both.
+
+Loading: call the Skill tool with `diagnosing-bugs`. If it refuses, find its `SKILL.md` among your
+mounted skills and read it instead.
+
+## Nobody is at the keyboard
+
+- The owner is away by default. Do not wait for them to rank hypotheses: post your ranked list as a
+  comment and carry on with it.
+- Where the skill says to ask the user (missing access, a captured artifact, permission for
+  temporary instrumentation), ask the owner with one `ask_user_questions` card (resolver `human_only`, continuation `wake_assignee`), set the issue to
+  `in_review`, and end the run.
+- No human-in-the-loop scripts: nobody can click while you wait.
+- **Device:** a bug that only reproduces on a phone needs the QA Engineer, the only agent with the
+  device. Create a sub-issue for it naming exactly what to run and capture (steps, logcat filter,
+  screenshots), set this issue to `blocked` with `blockedByIssueIds`, and end the run.
+- No loop at all: set the issue to `blocked`, list what you tried and what would unblock it.
+
+## The fix
+
+The fix is ordinary work under `pc-implement`: a regression test at the agreed seam first, this
+issue's branch, a pull request, then review.
