@@ -7,8 +7,7 @@ description: Grill the owner about a feature or plan on a Paperclip issue, one r
 
 Paperclip wrapper for Matt Pocock's `grilling` and `domain-modeling` skills (together his
 `grill-with-docs`). Load both and follow them with the changes below. Where they disagree, this
-file wins; the repository's own rules (its `AGENTS.md` and its skill overrides, e.g.
-`docs/skills.md`) win over both.
+file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`.
 
 Loading: call the Skill tool with `grilling`, then `domain-modeling`. If it refuses one because
 the skill is marked user-invoked, find that skill's `SKILL.md` among your mounted skills and read
@@ -30,8 +29,8 @@ it instead.
 
 ## Docs as you go
 
-- Glossary and ADR locations and format come from the repository's overrides (DiveHub:
-  `docs/glossary.md`, `docs/decisions/` from its template), not from the skill's defaults.
+- Glossary and ADR locations and format come from `docs/agents/domain.md`, not from the skill's
+  defaults.
 - ADRs only for decisions that are hard to reverse, surprising and a real trade-off.
 - Write the changes on one branch, `grill/<issue identifier>`, in the issue's workspace, committed
   under the repository's rules, and open it as a pull request for the owner (the planning PR).

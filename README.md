@@ -7,8 +7,9 @@ in a chat: the "user" answers through question and confirmation cards, the track
 (issue documents, child issues, blocking links), review is a separate stage, and the repository's
 own rules win over the skills' defaults.
 
-The wrappers are project-independent. Project rules (paths of the glossary and ADRs, the check
-command, the review checklist) come from each repository's `AGENTS.md` and its skill overrides.
+The wrappers are project-independent: they name no project, path or tool of a particular
+repository. Everything project-specific comes from the repository itself, in one fixed place (see
+[Project setup](#project-setup)).
 
 Written against `mattpocock/skills` at commit `9169c92` (2026-12-08). Import Matt's skills pinned to
 that commit; when updating the pin, reread the wrapped skills for changed step numbers or names.
@@ -36,5 +37,29 @@ sets them from the assignee and the labels.
 
 Many of Matt's skills are marked `disable-model-invocation`. Every wrapper therefore says to read
 the skill's `SKILL.md` directly when the Skill tool refuses it.
+
+## Project setup
+
+Every repository worked on through these wrappers follows the layout of Matt's
+`setup-matt-pocock-skills`, plus one file of ours. The wrappers read it; Matt's skills read the same
+files when you use them directly in a local session, so both behave alike.
+
+| Where | What | Template |
+|---|---|---|
+| `AGENTS.md`, section `## Agent skills` | One line per file below, pointing to it | [AGENTS-block.md](templates/AGENTS-block.md) |
+| `docs/agents/issue-tracker.md` | Paperclip as the tracker: specs as issue documents, tickets as child issues, labels | [issue-tracker.md](templates/docs/agents/issue-tracker.md) |
+| `docs/agents/domain.md` | Where the glossary and ADRs live, their format, who decides them | [domain.md](templates/docs/agents/domain.md) |
+| `docs/agents/review.md` | Standards and checklists a review checks against (ours, not Matt's) | [review.md](templates/docs/agents/review.md) |
+
+The rest stays where the repository already keeps it, named in its `AGENTS.md`: the check command,
+code-navigation aids (a code map), test rules, and which paths only the owner may change.
+
+Precedence, in every wrapper: the project's rules (`AGENTS.md`, `docs/agents/`) and the agent's
+instructions win over the wrapper; the wrapper wins over Matt's skill. A missing file means Matt's
+default applies.
+
+New project: copy the templates, fill in the `<…>` placeholders, add the block to `AGENTS.md`.
+Matt's `setup-matt-pocock-skills` can write `domain.md` and the block; choose "Other" as the
+tracker and use the Paperclip template.
 
 A description of the whole process follows once it has run end to end.

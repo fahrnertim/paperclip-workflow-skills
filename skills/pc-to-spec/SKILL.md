@@ -6,8 +6,7 @@ description: Turn a grilled Paperclip issue into a spec, stored as the issue's s
 # pc-to-spec
 
 Paperclip wrapper for Matt Pocock's `to-spec` skill. Load it and follow it with the changes below.
-Where they disagree, this file wins; the repository's own rules (its `AGENTS.md` and its skill
-overrides, e.g. `docs/skills.md`) win over both.
+Where they disagree, this file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`.
 
 Loading: call the Skill tool with `to-spec`. If it refuses because the skill is marked user-invoked,
 find its `SKILL.md` among your mounted skills and read it instead.
@@ -24,7 +23,7 @@ find its `SKILL.md` among your mounted skills and read it instead.
 - **Approval:** post one `request_confirmation` card targeting the latest `spec` revision, with
   continuation `wake_assignee_on_accept`, and set the issue to `in_review`. If the owner comments
   or edits instead, revise the document and post a fresh card.
-- Glossary terms and ADR locations come from the repository's overrides.
+- Glossary terms and ADR locations come from `docs/agents/domain.md`.
 
 ## Done
 

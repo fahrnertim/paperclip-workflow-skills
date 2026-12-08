@@ -6,8 +6,7 @@ description: Cut an approved spec on a Paperclip issue into vertical-slice child
 # pc-to-tickets
 
 Paperclip wrapper for Matt Pocock's `to-tickets` skill. Load it and follow it with the changes
-below. Where they disagree, this file wins; the repository's own rules (its `AGENTS.md` and its
-skill overrides, e.g. `docs/skills.md`) win over both.
+below. Where they disagree, this file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`.
 
 Loading: call the Skill tool with `to-tickets`. If it refuses because the skill is marked
 user-invoked, find its `SKILL.md` among your mounted skills and read it instead.

@@ -6,17 +6,16 @@ description: Scan a repository for deepening opportunities, attach the visual re
 # pc-improve-codebase-architecture
 
 Paperclip wrapper for Matt Pocock's `improve-codebase-architecture` skill. Load it and follow it
-with the changes below. Where they disagree, this file wins; the repository's own rules (its
-`AGENTS.md` and its skill overrides, e.g. `docs/skills.md`) win over both.
+with the changes below. Where they disagree, this file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`.
 
 Loading: call the Skill tool with `improve-codebase-architecture`. If it refuses because the skill
 is marked user-invoked, find its `SKILL.md` among your mounted skills and read it instead.
 
 ## Changes
 
-- **Domain docs:** glossary and ADR locations come from the repository's overrides (DiveHub:
-  `docs/glossary.md`, `docs/decisions/`). Use the repository's code map first if it has one
-  (DiveHub: `docs/generated/REPOMAP.md`, see its `AGENTS.md`).
+- **Domain docs:** glossary and ADR locations come from `docs/agents/domain.md`. If the
+  repository's `AGENTS.md` names a code map or other navigation aids, use them before walking the
+  tree.
 - **Report (step 2):** write the HTML report to the temp directory as Matt says, then upload it to
   this issue as an artifact with the `paperclip` skill's upload script (`text/html`). Do not try to
   open it. Also write a short text version as the issue document `architecture-candidates`: per

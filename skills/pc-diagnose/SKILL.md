@@ -6,8 +6,7 @@ description: Diagnose a hard bug or performance regression on a Paperclip issue 
 # pc-diagnose
 
 Paperclip wrapper for Matt Pocock's `diagnosing-bugs` skill. Load it and follow it with the changes
-below. Where they disagree, this file wins; the repository's own rules and your instructions win
-over both.
+below. Where they disagree, this file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`, and so do your instructions.
 
 Loading: call the Skill tool with `diagnosing-bugs`. If it refuses, find its `SKILL.md` among your
 mounted skills and read it instead.

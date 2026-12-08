@@ -6,8 +6,7 @@ description: Implement one Paperclip ticket test-first on its own branch and han
 # pc-implement
 
 Paperclip wrapper for Matt Pocock's `implement` and `tdd` skills. Load both and follow them with the
-changes below. Where they disagree, this file wins; the repository's own rules (its `AGENTS.md`,
-its skill overrides such as `docs/skills.md`, and your instructions) win over both.
+changes below. Where they disagree, this file wins; the project's rules win over both: the repository's `AGENTS.md` and the files in its `docs/agents/`, and so do your instructions.
 
 Loading: call the Skill tool with `implement`, then `tdd`. If it refuses one because the skill is
 marked user-invoked, find that skill's `SKILL.md` among your mounted skills and read it instead.
@@ -22,7 +21,7 @@ marked user-invoked, find that skill's `SKILL.md` among your mounted skills and 
 - **Seams:** the pre-agreed seams are the spec's testing decisions. Do not ask again. If the work
   needs a seam the spec does not cover, use the highest existing one and say so in the PR; if none
   fits, ask the owner with an `ask_user_questions` card (resolver `human_only`, continuation `wake_assignee`), set the issue to `in_review`, end the run.
-- **Checks:** run the repository's own check command (its `AGENTS.md` names it). Commit and push
+- **Checks:** run the check command the repository's `AGENTS.md` names. Commit and push
   after every green milestone: pushed work is the only state that survives a timed-out run.
 - **No review step:** skip `implement`'s final call to `code-review`. Review is a separate stage
   in Paperclip, done by another agent.
