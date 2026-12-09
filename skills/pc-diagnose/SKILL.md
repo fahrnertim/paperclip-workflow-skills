@@ -22,7 +22,10 @@ mounted skills and read it instead.
 - **Device:** a bug that only reproduces on a phone needs the QA Engineer, the only agent with the
   device. Create a sub-issue for it naming exactly what to run and capture (steps, logcat filter,
   screenshots), set this issue to `blocked` with `blockedByIssueIds`, and end the run.
-- No loop at all: set the issue to `blocked`, list what you tried and what would unblock it.
+- No loop at all: ask the owner with one card as above, listing what you tried and what would
+  unblock it.
+- `blocked` is only for waiting on another issue (`blockedByIssueIds`): an answered card does not
+  resume a `blocked` issue.
 
 ## The fix
 
