@@ -1,6 +1,6 @@
 ---
 name: pc-to-spec
-description: Turn a grilled Paperclip issue into a spec, stored as the issue's spec document and approved by the owner through a confirmation card. Use after pc-grill, or when an issue asks for a spec.
+description: Turn a grilled Paperclip issue into a spec, stored as the issue's spec document and approved by the owner through a question card. Use after pc-grill, or when an issue asks for a spec.
 ---
 
 # pc-to-spec
@@ -20,12 +20,21 @@ find its `SKILL.md` among your mounted skills and read it instead.
   `in_review` and end the run. Continue when woken with the answer. This is the only question.
 - **Publishing:** the tracker is Paperclip. Write the spec, with Matt's template, as the issue
   document `spec` on this issue. No GitHub issue, no triage labels.
-- **Approval:** post one `request_confirmation` card targeting the latest `spec` revision, with
-  continuation `wake_assignee_on_accept`, and set the issue to `in_review`. If the owner comments
-  or edits instead, revise the document and post a fresh card.
+- **Approval:** ask an approval question (see "Approval questions" below) naming the latest
+  `spec` revision. If the answer is no, or the owner comments or edits instead, revise the
+  document and ask again.
 - Glossary terms and ADR locations come from `docs/agents/domain.md`.
 
 ## Done
 
-On accept, comment that the spec is approved. Cutting it into tickets is a separate step
+On yes, comment that the spec is approved. Cutting it into tickets is a separate step
 (`pc-to-tickets`); do not start it here unless the issue asks.
+
+## Approval questions
+
+Ask for every approval with one `ask_user_questions` card (resolver `human_only`, continuation
+`wake_assignee`), never with `request_confirmation`: accepting a confirmation card makes Paperclip
+v2026.1202.0 block the issue (see the README). The card has one required single-select question
+that names the document and its revision, with the options "Yes" and "No, not yet" (free text on,
+for what is missing). Then set the issue to `in_review` and end the run; you are woken with the
+answer.

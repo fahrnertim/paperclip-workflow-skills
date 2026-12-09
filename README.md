@@ -3,7 +3,7 @@
 Thin wrappers that run [Matt Pocock's skills](https://github.com/mattpocock/skills) inside
 [Paperclip](https://github.com/paperclipai/paperclip). Each `pc-*` skill loads one or two of Matt's
 skills unchanged and only says what differs when the work happens on a Paperclip issue instead of
-in a chat: the "user" answers through question and confirmation cards, the tracker is Paperclip
+in a chat: the "user" answers through question cards, the tracker is Paperclip
 (issue documents, child issues, blocking links), review is a separate stage, and the repository's
 own rules win over the skills' defaults.
 
@@ -63,3 +63,13 @@ Matt's `setup-matt-pocock-skills` can write `domain.md` and the block; choose "O
 tracker and use the Paperclip template.
 
 A description of the whole process follows once it has run end to end.
+
+## Known Paperclip issues (v2026.1202.0)
+
+- **No `request_confirmation` for approvals.** Accepting a confirmation card flips the issue back
+  to `todo` before the agent is woken; a recovery sweep in that window schedules a "disposition
+  repair" that is later suppressed, and the suppression blocks the issue until a server restart.
+  The wrappers therefore ask for approvals with a yes/no `ask_user_questions` card.
+- **Lost handoff wakes.** With an execution policy, the next participant's wake is dropped when it
+  arrives while the previous agent's run is still being cleaned up. Nothing retries it; an
+  external poller has to re-wake the assignee (the homelab review gate does this).

@@ -38,7 +38,15 @@ it instead.
 
 ## Done
 
-When the frontier is empty, post one `request_confirmation` card ("Shared understanding reached?")
-targeting the latest revision of the `grill` document, with continuation `wake_assignee_on_accept`,
-and set the issue to `in_review`. On accept, comment a short summary with a link to the planning
-PR. Writing the spec is a separate step (`pc-to-spec`); do not start it here unless the issue asks.
+When the frontier is empty, ask for the go with an approval question (see "Approval questions"
+below): "Shared understanding reached?", naming the latest `grill` revision. If the answer is yes,
+comment a short summary with a link to the planning PR; if no, the reason is the next round. Writing the spec is a separate step (`pc-to-spec`); do not start it here unless the issue asks.
+
+## Approval questions
+
+Ask for every approval with one `ask_user_questions` card (resolver `human_only`, continuation
+`wake_assignee`), never with `request_confirmation`: accepting a confirmation card makes Paperclip
+v2026.1202.0 block the issue (see the README). The card has one required single-select question
+that names the document and its revision, with the options "Yes" and "No, not yet" (free text on,
+for what is missing). Then set the issue to `in_review` and end the run; you are woken with the
+answer.

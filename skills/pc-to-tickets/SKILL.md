@@ -23,15 +23,15 @@ user-invoked, find its `SKILL.md` among your mounted skills and read it instead.
 ## Quiz the owner (Matt's step 4)
 
 Write the breakdown as the issue document `tickets`: numbered, each with title, blocked by, what
-it delivers, and labels (below). Post one `request_confirmation` card targeting its latest revision,
-with continuation `wake_assignee_on_accept`, and set the issue to `in_review`. If the owner comments
-or edits instead, revise and post a fresh card.
+it delivers, and labels (below). Ask an approval question (see "Approval questions" below) naming
+its latest revision. If the answer is no, or the owner comments or edits instead, revise and ask
+again.
 
 ## Publish (Matt's step 5)
 
 - Only after the breakdown is accepted and the planning PR, if there is one, is merged. If there is
-  a planning PR, the confirmation card says "Accept after merging #N". On accept, check the PR; if
-  it is still open, comment that and post a fresh card, so the owner's next accept wakes you again.
+  a planning PR, the approval question says "Answer after merging #N". On yes, check the PR; if
+  it is still open, comment that and ask again, so the owner's next answer wakes you again.
 - The tracker is Paperclip. Create one child issue per ticket in dependency order, blockers first:
   `parentId` = this issue, the same project, `blockedByIssueIds` for the blocking edges, assigned to
   the implementing agent (Software Engineer), status `todo`. Body: Matt's issue template, a link to
@@ -42,3 +42,12 @@ or edits instead, revise and post a fresh card.
   labels.
 - Leave this issue (the epic) without review stages and do not assign it to the implementer. When
   all tickets exist, comment the list and leave its status to the owner.
+
+## Approval questions
+
+Ask for every approval with one `ask_user_questions` card (resolver `human_only`, continuation
+`wake_assignee`), never with `request_confirmation`: accepting a confirmation card makes Paperclip
+v2026.1202.0 block the issue (see the README). The card has one required single-select question
+that names the document and its revision, with the options "Yes" and "No, not yet" (free text on,
+for what is missing). Then set the issue to `in_review` and end the run; you are woken with the
+answer.
