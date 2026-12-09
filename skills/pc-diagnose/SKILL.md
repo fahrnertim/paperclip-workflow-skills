@@ -39,6 +39,11 @@ Before you change any product code, write the issue document `diagnosis` and kee
 It is a record for the owner and the reviewer, not an approval step: carry on with the fix without waiting. Link it
 in the pull request description. If the fix turns out different from the plan, update the document.
 
+**Exception: a fix that contradicts a decision.** If the fix plan changes behaviour that an ADR or the spec lays down
+(check both for the code you will touch), it is no longer just a fix: the bug may be in the decision, or the decision
+may need a finer rule. Write the `diagnosis` document, then ask the owner with one card as above, naming the ADR or
+spec section and the options, and do not change product code until the answer is in.
+
 ## The fix
 
 The fix is ordinary work under `pc-implement`: a regression test at the agreed seam first, this
