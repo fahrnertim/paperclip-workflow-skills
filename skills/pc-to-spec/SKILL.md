@@ -27,8 +27,9 @@ find its `SKILL.md` among your mounted skills and read it instead.
 
 ## Done
 
-On yes, comment that the spec is approved. Cutting it into tickets is a separate step
-(`pc-to-tickets`); do not start it here unless the issue asks.
+On yes, comment that the spec is approved, then continue on this issue with `pc-to-tickets`: this
+issue becomes the epic. Do not set it to `done`. Stop after the spec only when the issue says so
+("spec only"); then comment that, and leave the status to the owner.
 
 ## Approval questions
 
