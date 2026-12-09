@@ -30,3 +30,10 @@ is marked user-invoked, find its `SKILL.md` among your mounted skills and read i
 
 After the grilling, comment the outcome. If the owner wants the refactor built, the next step is a
 spec (`pc-to-spec`), not code.
+
+**Handing over:** create one issue per chosen candidate for the Product Manager: "Spec: <title>",
+with a copy of the `grill` document and a link back to this issue. Create it **without a parent**
+(top level), not as a child of this issue: it becomes the epic, its tickets go under it, and
+Paperclip's `max_agent_depth` rule would push tickets one level up out of a deeper chain. A second
+candidate the owner wants grilled later is its own sub-issue of this one; its spec issue is again
+top level.
