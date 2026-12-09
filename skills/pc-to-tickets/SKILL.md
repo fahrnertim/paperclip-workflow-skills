@@ -41,7 +41,11 @@ again.
 - Do not set review stages or a review policy: the review gate sets them from the assignee and
   labels.
 - Leave this issue (the epic) without review stages and do not assign it to the implementer. When
-  all tickets exist, comment the list and leave its status to the owner.
+  all tickets exist, comment the list and set this issue to `done`: its job (spec and tickets) is
+  finished, and each ticket carries its own review and approval. Never `in_review`: it would only
+  land in the owner's inbox with nothing to review.
+- Check each ticket's parent after creating it. If Paperclip moved it elsewhere (its
+  `max_agent_depth` rule), say so in the list comment; do not retry.
 
 ## Approval questions
 
