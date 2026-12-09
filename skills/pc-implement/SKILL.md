@@ -20,7 +20,7 @@ marked user-invoked, find that skill's `SKILL.md` among your mounted skills and 
   this issue to `blocked` with `blockedByIssueIds` and end the run.
 - **Seams:** the pre-agreed seams are the spec's testing decisions. Do not ask again. If the work
   needs a seam the spec does not cover, use the highest existing one and say so in the PR; if none
-  fits, ask the owner with an `ask_user_questions` card (resolver `human_only`, continuation `wake_assignee`), set the issue to `in_review`, end the run.
+  fits, ask the owner (see "Questions to the owner" below).
 - **Checks:** run the check command the repository's `AGENTS.md` names. Commit and push
   after every green milestone: pushed work is the only state that survives a timed-out run.
 - **No review step:** skip `implement`'s final call to `code-review`. Review is a separate stage
@@ -33,6 +33,13 @@ marked user-invoked, find that skill's `SKILL.md` among your mounted skills and 
 3. Only then set the issue to `in_review`. Without an open pull request the review gate sends it
    straight back.
 
-If you cannot finish (a failing check you cannot fix, a missing tool, an unclear requirement), set
-the issue to `blocked`, explain on the issue what is missing, and never move it to review. Never
-skip a check or hook to get there.
+If you cannot finish (a failing check you cannot fix, a missing tool, an unclear requirement), ask
+the owner (below) and never move the issue to review. Never skip a check or hook to get there.
+
+## Questions to the owner
+
+One `ask_user_questions` card (resolver `human_only`, continuation `wake_assignee`) with what you
+need and your recommended answer first, then **leave the issue `in_progress`** and end the run. You
+are woken with the answer. Never `in_review`: with review stages it hands the issue to the
+reviewer. Never `blocked`: Paperclip continues an answered card only while the issue is
+`in_progress`. `blocked` is only for a blocking issue in `blockedByIssueIds`.

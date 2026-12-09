@@ -16,13 +16,15 @@ mounted skills and read it instead.
 - The owner is away by default. Do not wait for them to rank hypotheses: post your ranked list as a
   comment and carry on with it.
 - Where the skill says to ask the user (missing access, a captured artifact, permission for
-  temporary instrumentation), ask the owner with one `ask_user_questions` card (resolver `human_only`, continuation `wake_assignee`), set the issue to
-  `in_review`, and end the run.
+  temporary instrumentation), ask the owner with one `ask_user_questions` card (resolver
+  `human_only`, continuation `wake_assignee`), **leave the issue `in_progress`**, and end the run.
+  Never `in_review` (with review stages it hands the issue to the reviewer) and never `blocked`
+  without a blocking issue (an answered card only continues while the issue is `in_progress`).
 - No human-in-the-loop scripts: nobody can click while you wait.
 - **Device:** a bug that only reproduces on a phone needs the QA Engineer, the only agent with the
   device. Create a sub-issue for it naming exactly what to run and capture (steps, logcat filter,
   screenshots), set this issue to `blocked` with `blockedByIssueIds`, and end the run.
-- No loop at all: set the issue to `blocked`, list what you tried and what would unblock it.
+- No loop at all: list what you tried and what would unblock it, and ask the owner as above.
 
 ## The fix
 
