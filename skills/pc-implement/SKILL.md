@@ -25,6 +25,24 @@ marked user-invoked, find that skill's `SKILL.md` among your mounted skills and 
   after every green milestone: pushed work is the only state that survives a timed-out run.
 - **No review step:** skip `implement`'s final call to `code-review`. Review is a separate stage
   in Paperclip, done by another agent.
+- **No real waiting in tests:** tests you write never wait on wall-clock time (sleeps, fixed
+  `setTimeout` waits, polling with a fixed delay). Time logic in our code (retries, backoff,
+  expiry, queues) is tested with fake timers. Code that also does real I/O takes its clock as a
+  dependency, and the test waits for the event or condition, not for a duration.
+
+## Failing or flaky checks
+
+A failing check is a bug in the code or in the test until you have evidence otherwise.
+
+- **Evidence before blaming the environment:** do not attribute a failure to load, other runs,
+  the network or the machine unless a comment on the issue shows the command output that proves
+  it (for example `uptime`, `nproc`, `ps -eo pid,etime,%cpu,cmd --sort=-%cpu | head`). Your own
+  test run is part of the load.
+- **Fix the test, not how it runs:** do not get to green by running checks with fewer workers,
+  running lanes one after the other, adding retries, raising timeouts or skipping tests. A test
+  that fails under load depends on timing: fix it as above.
+- **Outside the ticket:** if the flaky test is not part of this ticket and the fix is small, fix it
+  on this branch and say so in the pull request. If it is not small, ask the owner (below).
 
 ## Hand-off
 

@@ -26,6 +26,13 @@ mounted skills and read it instead.
   screenshots), set this issue to `blocked` with `blockedByIssueIds`, and end the run.
 - No loop at all: list what you tried and what would unblock it, and ask the owner as above.
 
+## Environment hypotheses
+
+A hypothesis that blames the environment (load, other runs, the network, the machine, CI) is
+ruled in only by command output, quoted in the `diagnosis` document or a comment. For a failure
+that comes and goes, rank "the test or the code depends on wall-clock timing" above it: check
+whether it fails reliably with fake timers or a slowed clock before looking at the machine.
+
 ## Diagnosis document
 
 Before you change any product code, write the issue document `diagnosis` and keep it current:

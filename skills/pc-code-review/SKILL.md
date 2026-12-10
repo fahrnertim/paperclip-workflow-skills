@@ -21,6 +21,14 @@ mounted skills and read it instead.
   `spec` document if there is one. Not commit messages, not GitHub issues.
 - **Standards (step 3):** Matt's sources and smell baseline, plus the repository's `AGENTS.md` and
   `docs/agents/review.md` with everything it points to (checklists, standards documents).
+- **Tests and checks (step 3, always):** these are hard standards violations unless the
+  repository's rules allow them:
+  - a test that waits on wall-clock time (sleeps, fixed `setTimeout` waits, polling with a fixed
+    delay) where fake timers or an injected clock would do;
+  - a change that makes checks pass by changing how they run: fewer workers, sequential lanes,
+    added retries, raised timeouts, skipped or disabled tests, loosened assertions;
+  - a claim in the pull request or on the issue that a failure is caused by the environment
+    (load, other runs, the network, CI) without command output that shows it.
 - **Sub-agents (step 4):** if your runtime cannot start sub-agents, run the two axes one after the
   other and keep their notes apart.
 - **Report (step 5):** the full two-axis report goes on the issue (a comment, or the issue document
