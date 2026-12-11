@@ -26,6 +26,11 @@ that commit; when updating the pin, reread the wrapped skills for changed step n
 | `pc-code-review` | `code-review` | Staff Engineer | Two-axis review, decision by status |
 | `pc-improve-codebase-architecture` | `improve-codebase-architecture` | CTO | Report as artifact, owner picks, then grill |
 | `pc-retro` | `retro` (+ `writing-for-agents`) | CTO | Weekly, proposals as one issue to the owner |
+| `pc-device-qa` | none (own script) | QA Engineer | Unlock the Android test device before any device work |
+
+`pc-device-qa` wraps nothing: it carries `scripts/unlock-device.sh`, which unlocks the test device
+with the PIN from the environment variable `TEST_DEVICE_PIN` (a Paperclip secret bound to the QA
+Engineer). The PIN never appears in the repository, on an issue or in a run log.
 
 Matt's skills each agent also needs: the ones in the "Wraps" column, plus `codebase-design` (used by
 `tdd` and `improve-codebase-architecture`) and, for the CTO, `grilling` and `domain-modeling`
