@@ -1,13 +1,16 @@
 #!/bin/sh
 # Wake and unlock the Android test device with the test PIN.
+# The display is off by default (OLED burn-in); release-device.sh switches it off again.
 #
-# Usage: unlock-device.sh [serial]
+# Usage: unlock-device.sh [--stay-awake] [serial]
+#   --stay-awake     keep the display on while plugged in (stay_on_while_plugged_in=3) for a long
+#                    UI session; release-device.sh sets it back to 0
 #   serial           device serial; defaults to $ANDROID_SERIAL, else the only attached device
 #   TEST_DEVICE_PIN  the test PIN (digits only), read from the environment; never printed
 #
 # Exit codes:
-#   0  unlocked (or was already unlocked; nothing was touched then)
-#   1  usage error, adb missing, or the lock state could not be read
+#   0  awake and unlocked (an unlocked device only gets its display woken)
+#   1  usage error, adb missing, the lock state could not be read, or --stay-awake did not take
 #   2  no device (not attached, offline, or several devices and no serial)
 #   3  device unauthorized (accept the USB debugging prompt on the device)
 #   4  device is locked and TEST_DEVICE_PIN is not set or not digits only
@@ -19,39 +22,29 @@
 set -u
 set +x
 
-log() { printf 'unlock-device: %s\n' "$*"; }
-fail() {
-  code=$1
-  shift
-  printf 'unlock-device: %s\n' "$*" >&2
-  exit "$code"
-}
+SCRIPT_NAME=unlock-device
+# shellcheck source=SCRIPTDIR/device-common.sh
+. "$(dirname "$0")/device-common.sh"
 
+stay_awake=false
+if [ "${1:-}" = --stay-awake ]; then
+  stay_awake=true
+  shift
+fi
+case "${1:-}" in
+  -*) fail 1 "usage: unlock-device.sh [--stay-awake] [serial]" ;;
+esac
 if [ "$#" -gt 1 ]; then
-  fail 1 "usage: unlock-device.sh [serial]"
+  fail 1 "usage: unlock-device.sh [--stay-awake] [serial]"
 fi
 if [ "$#" -eq 1 ]; then
   ANDROID_SERIAL=$1
   export ANDROID_SERIAL
 fi
 
-command -v adb >/dev/null 2>&1 || fail 1 "adb not found on PATH"
+require_device
 
-# 1. Is the device there and authorized?
-state_err=$(adb get-state 2>&1 >/dev/null)
-state=$(adb get-state 2>/dev/null)
-case "$state" in
-  device) ;;
-  *)
-    case "$state_err" in
-      *unauthorized*) fail 3 "device unauthorized: accept the USB debugging prompt on the device" ;;
-      *"more than one"*) fail 2 "more than one device attached: pass the serial or set ANDROID_SERIAL" ;;
-    esac
-    fail 2 "no device: adb get-state says '${state:-$state_err}'"
-    ;;
-esac
-
-# 2. Is the keyguard showing? Prints true or false; returns 1 if it cannot tell.
+# Is the keyguard showing? Prints true or false; returns 1 if it cannot tell.
 keyguard_showing() {
   out=$(adb shell dumpsys activity activities 2>/dev/null)
   case "$out" in
@@ -66,22 +59,42 @@ keyguard_showing() {
   return 1
 }
 
-showing=$(keyguard_showing) || fail 1 "could not read the keyguard state from dumpsys"
-if [ "$showing" = false ]; then
-  log "already unlocked; nothing to do"
+# Called once the device is unlocked.
+finish() {
+  if [ "$stay_awake" = true ]; then
+    adb shell settings put global stay_on_while_plugged_in 3 >/dev/null 2>&1
+    [ "$(stay_on_setting)" = 3 ] || fail 1 "unlocked, but could not switch on stay-awake"
+    log "$1; display stays on until release-device.sh"
+  else
+    log "$1"
+  fi
   exit 0
+}
+
+# The PIN, checked only when it is needed; called before the device is touched where possible.
+require_pin() {
+  pin=${TEST_DEVICE_PIN:-}
+  [ -n "$pin" ] || fail 4 "device is locked and TEST_DEVICE_PIN is not set"
+  case "$pin" in
+    *[!0-9]*) fail 4 "TEST_DEVICE_PIN must contain digits only" ;;
+  esac
+}
+
+showing=$(keyguard_showing) || fail 1 "could not read the keyguard state from dumpsys"
+[ "$showing" = false ] || require_pin
+
+# Wake the display (it is off by default); this never changes the lock.
+if [ "$(wakefulness)" != Awake ]; then
+  adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+  sleep 1
+  showing=$(keyguard_showing) || fail 1 "could not read the keyguard state from dumpsys"
 fi
+if [ "$showing" = false ]; then
+  finish "awake and unlocked; no PIN needed"
+fi
+require_pin
 
-# 3. Locked: the PIN must be there before the device is touched.
-pin=${TEST_DEVICE_PIN:-}
-[ -n "$pin" ] || fail 4 "device is locked and TEST_DEVICE_PIN is not set"
-case "$pin" in
-  *[!0-9]*) fail 4 "TEST_DEVICE_PIN must contain digits only" ;;
-esac
-
-# 4. Wake, swipe up to the PIN pad, enter the PIN once.
-adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
-sleep 1
+# Swipe up to the PIN pad, enter the PIN once.
 size=$(adb shell wm size 2>/dev/null | tail -n 1 | sed 's/.*: *//' | tr -d '\r')
 width=${size%x*}
 height=${size#*x}
@@ -95,14 +108,13 @@ adb shell input text "$pin" >/dev/null 2>&1
 unset pin
 adb shell input keyevent KEYCODE_ENTER >/dev/null 2>&1
 
-# 5. Verify: give the keyguard a few seconds to go away.
+# Verify: give the keyguard a few seconds to go away.
 i=0
 while [ "$i" -lt 5 ]; do
   sleep 1
   showing=$(keyguard_showing) || showing=unknown
   if [ "$showing" = false ]; then
-    log "unlocked"
-    exit 0
+    finish "unlocked"
   fi
   i=$((i + 1))
 done
