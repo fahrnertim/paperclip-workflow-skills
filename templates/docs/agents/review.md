@@ -7,6 +7,8 @@ smell baseline. A documented rule here always wins over the baseline.
 
 - `<file>`: `<what it covers, e.g. the architecture checklist (module boundaries, ADRs, baselines)>`
 - `<file>`: `<…>`
+- `docs/agents/domain.md`: the glossary and domain docs it points to. Names, tests and visible
+  text use their terms.
 
 ## Checks the reviewer does not repeat
 
