@@ -110,8 +110,7 @@ pin_pad_state() {
   esac
 }
 
-# Swipe up to the PIN pad: slowly and from two thirds of the height, clear of the under-display
-# fingerprint sensor (a fast swipe from lower down only shows the fingerprint scrim).
+# Swipe up to the PIN pad (a second swipe if the first did not bring it up).
 size=$(adb shell wm size 2>/dev/null | tail -n 1 | sed 's/.*: *//' | tr -d '\r')
 width=${size%x*}
 height=${size#*x}
@@ -121,7 +120,7 @@ esac
 x=$((width / 2))
 pad=absent
 for attempt in 1 2; do
-  adb shell input swipe "$x" $((height * 2 / 3)) "$x" $((height / 6)) 700 >/dev/null 2>&1
+  adb shell input swipe "$x" $((height * 4 / 5)) "$x" $((height / 5)) 300 >/dev/null 2>&1
   sleep 1
   pad=$(pin_pad_state)
   [ "$pad" = absent ] || break

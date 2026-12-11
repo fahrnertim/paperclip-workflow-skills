@@ -66,9 +66,12 @@ method).
 
 ## Device facts
 
-- **The PIN pad** appears after a slow swipe up from two thirds of the height; a fast swipe from
-  lower down hits the under-display fingerprint sensor and shows only the fingerprint scrim. The
-  script types the PIN only once a UI dump shows the PIN field, empty.
+- **The PIN is typed only into the PIN pad.** After the swipe, the script checks with a UI dump that
+  SystemUI's PIN field (`com.android.systemui:id/pinEntry`) is showing and empty, so the PIN can
+  never land in an app's text field, a screenshot or a log. On a device with a different lock screen
+  that field may never be found: the script then exits 6 every time. That is safe, but the unlock
+  is unavailable on that device; say so on the issue.
+- **Screenshots of the PIN pad are black** (it is a secure window). App screens after the unlock are not.
 - **After a reboot** the owner unlocks the device once by hand. Until then, adb may not work
   (code 2 or 3) or the PIN may not take (code 5). If the device rebooted, say so on the issue.
 - **The display stays off** outside a run. "Stay awake while charging" is off; only `--stay-awake`
