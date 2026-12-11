@@ -53,6 +53,7 @@ agent. The script reads it there; you never need to see it.
 | 3 | Unauthorized | Stop and report: the owner must accept the USB debugging prompt |
 | 4 | Locked and `TEST_DEVICE_PIN` missing or not digits | Stop and report: the secret is not bound to your agent |
 | 5 | Still locked after one PIN attempt | Stop and report; **do not run it again** |
+| 6 | The PIN pad did not appear; the PIN was not typed | Stop and report, with a screenshot of the lock screen |
 
 `release-device.sh` exits 0 when the display is off and `stay_on_while_plugged_in` is back at 0;
 2 and 3 mean the same as above, 1 that the setting or the display did not change. A non-zero release goes into your report on the issue too.
@@ -65,6 +66,9 @@ method).
 
 ## Device facts
 
+- **The PIN pad** appears after a slow swipe up from two thirds of the height; a fast swipe from
+  lower down hits the under-display fingerprint sensor and shows only the fingerprint scrim. The
+  script types the PIN only once a UI dump shows the PIN field, empty.
 - **After a reboot** the owner unlocks the device once by hand. Until then, adb may not work
   (code 2 or 3) or the PIN may not take (code 5). If the device rebooted, say so on the issue.
 - **The display stays off** outside a run. "Stay awake while charging" is off; only `--stay-awake`
