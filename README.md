@@ -11,8 +11,8 @@ The wrappers are project-independent: they name no project, path or tool of a pa
 repository. Everything project-specific comes from the repository itself, in one fixed place (see
 [Project setup](#project-setup)).
 
-Written against `mattpocock/skills` at commit `9169c92` (2026-12-08). Import Matt's skills pinned to
-that commit; when updating the pin, reread the wrapped skills for changed step numbers or names.
+The upstream commits the wrappers are written against are listed in
+[Sources of rules](#sources-of-rules).
 
 ## Skills
 
@@ -69,6 +69,27 @@ Matt's `setup-matt-pocock-skills` can write `domain.md` and the block; choose "O
 tracker and use the Paperclip template.
 
 A description of the whole process follows once it has run end to end.
+
+## Sources of rules
+
+Every rule taken from outside this repository, with the commit it was read at. This is the one
+place for upstream pins.
+
+| Rule | Lives in | Origin | Changed or left out |
+|---|---|---|---|
+| The wrapped skills (all `pc-*` except `pc-device-qa`) | Imported unchanged; each wrapper's `SKILL.md` says what differs | [`mattpocock/skills`](https://github.com/mattpocock/skills), commit `9169c92` (2026-12-08) | Import Matt's skills pinned to this commit. The wrappers refer to their step numbers and names. |
+| Simplicity | `skills/pc-implement/SKILL.md`, section "Changes" | [`forrestchang/andrej-karpathy-skills`](https://github.com/forrestchang/andrej-karpathy-skills), `skills/karpathy-guidelines/SKILL.md`, commit `2c60614`, section 2 "Simplicity First". MIT (declared in the skill's frontmatter) | Reworded, not copied. Measured against the ticket's acceptance instead of "what was asked". |
+| Surgical changes | `skills/pc-implement/SKILL.md`, section "Changes" | Same file and commit, section 3 "Surgical Changes" | Reworded, not copied. Dead code is mentioned in the pull request. Added: what a check or hook reports in a touched file is still ours to fix, and so is a small flaky test, because the project's rules win. "Match existing style" is left to the project's lint and rules. |
+| Not taken: Think Before Coding | none | Same file and commit, section 1 | Asking when unclear is already covered by the question card in `pc-implement` and the ticket's acceptance. "Ask the user in chat" does not apply: in Paperclip the question goes to the owner as a question card. |
+| Not taken: Goal-Driven Execution | none | Same file and commit, section 4 | Covered by Matt's `tdd` (a failing test first) and the ticket's acceptance criteria. |
+
+`karpathy-guidelines` itself is not installed as a skill anywhere; only the two rules above are
+taken over.
+
+To update a source: reread the origin at the new commit, diff it against the recorded commit
+(`git diff <old>..<new> -- <path>` in a clone of the origin), carry any change over into the rule
+where it lives, and update the commit in this table in the same pull request. For
+`mattpocock/skills`, also check the wrapped skills for changed step numbers or names.
 
 ## Known Paperclip issues (v2026.1202.0)
 

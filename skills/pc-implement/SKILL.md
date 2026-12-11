@@ -29,6 +29,15 @@ marked user-invoked, find that skill's `SKILL.md` among your mounted skills and 
   `setTimeout` waits, polling with a fixed delay). Time logic in our code (retries, backoff,
   expiry, queues) is tested with fake timers. Code that also does real I/O takes its clock as a
   dependency, and the test waits for the event or condition, not for a duration.
+- **Simplicity:** write the least code that meets the ticket's acceptance. No feature,
+  abstraction, option or error handling the ticket does not need.
+- **Surgical changes:** every changed line traces to the ticket. Leave adjacent code, comments and
+  formatting as they are. Unrelated dead code you notice goes into the pull request description,
+  not into the diff; remove only what your own change made unused. Two exceptions: whatever a
+  check or hook reports in a file you touched is yours to fix (the project's rules win), and so is
+  a small flaky test (see "Failing or flaky checks").
+- **Origin of these rules:** the upstream sources and pinned commits are listed in the skills
+  repository's README, section "Sources of rules".
 
 ## Failing or flaky checks
 
