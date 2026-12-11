@@ -53,6 +53,7 @@ agent. The script reads it there; you never need to see it.
 | 3 | Unauthorized | Stop and report: the owner must accept the USB debugging prompt |
 | 4 | Locked and `TEST_DEVICE_PIN` missing or not digits | Stop and report: the secret is not bound to your agent |
 | 5 | Still locked after one PIN attempt | Stop and report; **do not run it again** |
+| 6 | The PIN pad did not appear; the PIN was not typed | Stop and report, with a screenshot of the lock screen |
 
 `release-device.sh` exits 0 when the display is off and `stay_on_while_plugged_in` is back at 0;
 2 and 3 mean the same as above, 1 that the setting or the display did not change. A non-zero release goes into your report on the issue too.
@@ -65,6 +66,12 @@ method).
 
 ## Device facts
 
+- **The PIN is typed only into the PIN pad.** After the swipe, the script checks with a UI dump that
+  SystemUI's PIN field (`com.android.systemui:id/pinEntry`) is showing and empty, so the PIN can
+  never land in an app's text field, a screenshot or a log. On a device with a different lock screen
+  that field may never be found: the script then exits 6 every time. That is safe, but the unlock
+  is unavailable on that device; say so on the issue.
+- **Screenshots of the PIN pad are black** (it is a secure window). App screens after the unlock are not.
 - **After a reboot** the owner unlocks the device once by hand. Until then, adb may not work
   (code 2 or 3) or the PIN may not take (code 5). If the device rebooted, say so on the issue.
 - **The display stays off** outside a run. "Stay awake while charging" is off; only `--stay-awake`

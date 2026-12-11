@@ -15,8 +15,10 @@
 #   3  device unauthorized (accept the USB debugging prompt on the device)
 #   4  device is locked and TEST_DEVICE_PIN is not set or not digits only
 #   5  still locked after one PIN attempt (wrong PIN, or adb not trusted before first unlock)
+#   6  the PIN pad did not appear (or its field could not be cleared); the PIN was not typed
 #
-# One PIN attempt per call, never more: repeated wrong PINs make the device lock out.
+# One PIN attempt per call, never more: repeated wrong PINs make the device lock out. The PIN is
+# typed only after a UI dump shows the PIN pad with an empty PIN field.
 # The PIN is never echoed and this script never runs with `set -x`.
 
 set -u
@@ -94,7 +96,21 @@ if [ "$showing" = false ]; then
 fi
 require_pin
 
-# Swipe up to the PIN pad, enter the PIN once.
+# The PIN pad (bouncer): prints "empty" or "filled" for its PIN field, "absent" if it is not showing.
+# A uiautomator dump shows the field's text only as dots, never as digits.
+pin_pad_state() {
+  dump=/data/local/tmp/pc-device-qa-ui.xml
+  adb shell uiautomator dump "$dump" >/dev/null 2>&1
+  node=$(adb shell cat "$dump" 2>/dev/null | tr '>' '\n' | grep -m 1 'id/pinEntry"')
+  adb shell rm -f "$dump" >/dev/null 2>&1
+  case "$node" in
+    '') echo absent ;;
+    *' text=""'*) echo empty ;;
+    *) echo filled ;;
+  esac
+}
+
+# Swipe up to the PIN pad (a second swipe if the first did not bring it up).
 size=$(adb shell wm size 2>/dev/null | tail -n 1 | sed 's/.*: *//' | tr -d '\r')
 width=${size%x*}
 height=${size#*x}
@@ -102,8 +118,21 @@ case "$width$height" in
   '' | *[!0-9]*) width=1080 height=2340 ;;
 esac
 x=$((width / 2))
-adb shell input swipe "$x" $((height * 4 / 5)) "$x" $((height / 5)) 300 >/dev/null 2>&1
-sleep 1
+pad=absent
+for attempt in 1 2; do
+  adb shell input swipe "$x" $((height * 4 / 5)) "$x" $((height / 5)) 300 >/dev/null 2>&1
+  sleep 1
+  pad=$(pin_pad_state)
+  [ "$pad" = absent ] || break
+  [ "$attempt" = 2 ] || sleep 1
+done
+[ "$pad" != absent ] || fail 6 "the PIN pad did not appear after two swipes; PIN not typed"
+if [ "$pad" = filled ]; then
+  adb shell input keyevent 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 >/dev/null 2>&1
+  [ "$(pin_pad_state)" = empty ] || fail 6 "the PIN field could not be cleared; PIN not typed"
+fi
+
+# Enter the PIN once.
 adb shell input text "$pin" >/dev/null 2>&1
 unset pin
 adb shell input keyevent KEYCODE_ENTER >/dev/null 2>&1
