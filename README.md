@@ -79,9 +79,24 @@ Precedence, in every wrapper: the project's rules (`AGENTS.md`, `docs/agents/`) 
 instructions win over the wrapper; the wrapper wins over Matt's skill. A missing file means Matt's
 default applies.
 
-New project: copy the templates, fill in the `<…>` placeholders, add the block to `AGENTS.md`.
-Matt's `setup-matt-pocock-skills` can write `domain.md` and the block; choose "Other" as the
-tracker and use the Paperclip template.
+### New project
+
+1. Copy the templates, fill in the `<…>` placeholders, add the block to `AGENTS.md`. Matt's
+   `setup-matt-pocock-skills` can write `domain.md` and the block; choose "Other" as the tracker
+   and use the Paperclip template.
+2. In Paperclip, give the project the workspace policy Dive Hub and NomadTrack have: default mode
+   `isolated_workspace`, a `git_worktree` from `origin/main`, provision command
+   `sh scripts/agent-setup.sh` (the repository's setup script).
+3. Skills: role skills are attached to the agents in Paperclip and need nothing per project. The
+   repository's `.claude/skills` holds only stack skills, each pinned with source and commit in
+   `skills-lock.json`.
+4. Projects with a UI: before the first `ui` ticket, one issue for the Design Consultant creates the
+   design contract, and the owner approves it in a pull request:
+   - a question card to the owner for the Direction: 2–3 reference apps with what to take from each,
+     3 adjectives, at least one anti-reference, the signature move;
+   - `PRODUCT.md` with impeccable `init`, `DESIGN.md` with impeccable `document` (from existing code,
+     if any) plus the sections Direction and Decisions (each fixed, reopened or open);
+   - the screen register and the kit that `docs/agents/design.md` names.
 
 A description of the whole process follows once it has run end to end.
 
